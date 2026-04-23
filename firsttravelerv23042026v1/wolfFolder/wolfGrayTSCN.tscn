@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2hm5rq020ard"]
+
+[ext_resource type="Script" uid="uid://ca0avdilhmget" path="res://wolfFolder/WolfGrayCS.cs" id="1_77ejs"]
+[ext_resource type="Texture2D" uid="uid://d2q0pom6ovdb" path="res://wolfFolder/wolfBaseFolder/wolfPNGdown.png" id="1_a7m33"]
+[ext_resource type="Texture2D" uid="uid://dg6uulfvrmfxq" path="res://wolfFolder/wolfBaseFolder/wolfPNGleft.png" id="2_77ejs"]
+[ext_resource type="Texture2D" uid="uid://crnbu3n83p3ta" path="res://wolfFolder/wolfBaseFolder/wolfPNGright.png" id="3_15ht6"]
+[ext_resource type="Texture2D" uid="uid://ukywhxyqljxh" path="res://wolfFolder/wolfBaseFolder/wolfPNGup.png" id="4_m54u8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwv86"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a7m33")
+}],
+"loop": true,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_77ejs")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_15ht6")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_m54u8")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rxxm"]
+size = Vector2(32.5, 32)
+
+[node name="wolfGrayNode" type="CharacterBody2D"]
+script = ExtResource("1_77ejs")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jwv86")
+animation = &"right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.25, 0)
+shape = SubResource("RectangleShape2D_3rxxm")

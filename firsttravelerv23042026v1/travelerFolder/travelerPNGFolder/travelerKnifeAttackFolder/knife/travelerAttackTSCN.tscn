@@ -1,0 +1,127 @@
+[gd_scene load_steps=11 format=3 uid="uid://d3630mev54hg7"]
+
+[ext_resource type="Texture2D" uid="uid://c2qpky0ambvci" path="res://travelerFolder/travelerPNGFolder/travelerKnifeAttackFolder/knife/knife1UP.png" id="1_5ul03"]
+[ext_resource type="Script" uid="uid://cgloo87eopkbj" path="res://travelerFolder/travelerPNGFolder/travelerKnifeAttackFolder/knife/TravelerAttackCS.cs" id="1_b6vm1"]
+[ext_resource type="Texture2D" uid="uid://begwwv3ew4euy" path="res://travelerFolder/travelerPNGFolder/travelerKnifeAttackFolder/knife/EmptyKnifePNG.png" id="2_8auc2"]
+[ext_resource type="Texture2D" uid="uid://b1vdkuj4irsdd" path="res://travelerFolder/travelerPNGFolder/travelerKnifeAttackFolder/knife/knife2UP.png" id="2_inqyu"]
+[ext_resource type="Texture2D" uid="uid://dg3d0w0piay5c" path="res://travelerFolder/travelerPNGFolder/travelerKnifeAttackFolder/knife/knife3UP.png" id="3_b6vm1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4moqc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8auc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_5ul03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_inqyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b6vm1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_klfga"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8auc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_5ul03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_inqyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b6vm1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wvs1a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8auc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_5ul03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_inqyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b6vm1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6h2xt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8auc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_5ul03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_inqyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b6vm1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_giey0"]
+size = Vector2(40, 40)
+
+[node name="travelerAttackNode" type="Area2D"]
+script = ExtResource("1_b6vm1")
+metadata/_edit_group_ = true
+
+[node name="attactAnimDOWNNode" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4, -4)
+rotation = -3.14159
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_4moqc")
+
+[node name="attactAnimLEFTNode" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4, -4)
+rotation = -1.5708
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_klfga")
+
+[node name="attactAnimRIGHTNode" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4, -4)
+rotation = 1.5708
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_wvs1a")
+frame_progress = 0.0158229
+
+[node name="attackAnimUPNode" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4, -4)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_6h2xt")
+frame_progress = 0.942335
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -4)
+shape = SubResource("RectangleShape2D_giey0")

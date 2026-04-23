@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://2ibi5vis4cag"]
+
+[ext_resource type="Script" uid="uid://dlg5keawv4e6m" path="res://travelerFolder/travelerCS.cs" id="1_2nkq2"]
+[ext_resource type="Texture2D" uid="uid://72atnqvxft1" path="res://travelerFolder/travelerPNGFolder/travelerPngFront.png" id="1_3ws28"]
+[ext_resource type="Texture2D" uid="uid://w3lmpbk61eum" path="res://travelerFolder/travelerPNGFolder/travelerPngLeft.png" id="2_2nkq2"]
+[ext_resource type="Texture2D" uid="uid://dgswemhd6gi5u" path="res://travelerFolder/travelerPNGFolder/travelerPngRight.png" id="3_vvoco"]
+[ext_resource type="Texture2D" uid="uid://crw5t5p246bmc" path="res://travelerFolder/travelerPNGFolder/travelerPngBack.png" id="4_rfikm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0agb1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3ws28")
+}],
+"loop": true,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2nkq2")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vvoco")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rfikm")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1wu5"]
+size = Vector2(22, 22)
+
+[node name="travelerNode" type="CharacterBody2D"]
+position = Vector2(200, 96)
+platform_wall_layers = 1
+script = ExtResource("1_2nkq2")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_0agb1")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_u1wu5")
